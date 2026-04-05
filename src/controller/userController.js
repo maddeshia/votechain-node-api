@@ -1,11 +1,9 @@
-const express = require('express');
-const router = express.Router();
 const User = require('./../models/user');
-const {jwtAuthMiddleware, generateToken} = require('./../jwt');
+const {jwtAuthMiddleware, generateToken} = require('../middleware/jwt');
 
 
 // POST route to add a person
-router.post('/signup', async(req,res)=>{
+const signUpController = async(req,res)=>{
     try {
         const data = req.body;  // Assuming the request body contains the person data
 
@@ -30,13 +28,13 @@ router.post('/signup', async(req,res)=>{
     } catch (error) {
         res.status(500).json({error:'Internal server error'})
     }
-});
+};
 
 
 
 
 // Login Route
-router.post('/login', async(req,res)=>{
+const loginController =  async(req,res)=>{
     try {
         // Extract aadharCardNumber and password from req body
         const {aadharCardNumber, password} = req.body;
@@ -61,12 +59,12 @@ router.post('/login', async(req,res)=>{
         console.log(error);
         res.status(500).json({error:'Internal Server Error'})
     }
-});
+};
 
 
 
 // Profile route
-router.get('/profile', jwtAuthMiddleware, async(req, res)=>{
+const getProfileController = async(req, res)=>{
     try {
         const userData = req.user
         const userId = userData.id;
@@ -77,13 +75,13 @@ router.get('/profile', jwtAuthMiddleware, async(req, res)=>{
         console.log(error);
         res.status(500).json({error:'Internal server err'})
     }
-});
+};
 
 
  
 
 // Put method to the update user
-router.put('/profile/password', jwtAuthMiddleware, async(req, res)=>{
+const updateProfileController = async(req, res)=>{
     try {
         // Extract the id from the token
         const userId = req.user.id;
@@ -109,8 +107,8 @@ router.put('/profile/password', jwtAuthMiddleware, async(req, res)=>{
         console.log(error);
         res.status(500).json({error:'Internal server err'})
     }
-});
+};
 
 
 
-module.exports = router;
+module.exports = {signUpController, loginController, getProfileController, updateProfileController};

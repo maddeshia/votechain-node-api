@@ -1,15 +1,11 @@
 require('dotenv').config();
 const express = require('express');
 const app = express();
-const mongoose = require('mongoose')
+const PORT =  process.env.PORT;  
 
-const PORT =  3000;  // Server port Num
-
-app.use(express.json())
 const bodyParser = require('body-parser');
-app.use(bodyParser.json());  // req.body
 
-
+const mongoose = require('mongoose')
 
 // Database connections... with MongoDB
 const uri = process.env.MONGODB_URL
@@ -17,6 +13,10 @@ mongoose.connect(uri)
 .then(()=> console.log("Connection Successful...."))
 .catch((err)=>console.log("err"));
 
+// Server port
+
+app.use(express.json())
+app.use(bodyParser.json());  // req.body
 
 
 // Import the router files
